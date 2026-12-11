@@ -2,6 +2,8 @@
 !pyproject.toml
 !README.md
 !LICENSE
+!start.sh
+!Caddyfile
 !src/
 !src/**
 **/.env
