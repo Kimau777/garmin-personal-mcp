@@ -1,4 +1,5 @@
 {
+    persist_config off
     admin off
     auto_https off
 }

@@ -1,7 +1,11 @@
 #!/bin/sh
 set -eu
 
-: "${GARMIN_PERSONAL_API_KEY:?Missing Garmin API key}"
+case "${GARMIN_MODE:-test}" in
+    test) export GARMIN_PERSONAL_API_KEY=test-only ;;
+    live) : "${GARMIN_PERSONAL_API_KEY:?Missing Garmin API key}" ;;
+    *) echo "Invalid Garmin mode" >&2; exit 1 ;;
+esac
 : "${MCP_ACCESS_TOKEN:?Missing MCP access token}"
 
 case "$MCP_ACCESS_TOKEN" in
